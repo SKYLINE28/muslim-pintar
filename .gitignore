@@ -1,0 +1,46 @@
+# Clean-room safeguard: reference screenshots of target apps must never be committed or shipped
+replica/screens/
+
+# Environment & secrets
+.env
+.env.*
+!.env.example
+
+# Local SQLite database artifacts
+data/*.db
+*.db-journal
+*.db-wal
+*.db-shm
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+
+# Node / Web / Build artifacts
+node_modules/
+dist/
+build/
+.vite/
+playwright-report/
+test-results/
+*.local
+
+# Mobile native builds & signing keys
+android/app/build/
+android/.gradle/
+android/local.properties
+ios/App/Pods/
+*.keystore
+*.jks
+
+# OS & Editor
+.DS_Store
+Thumbs.db
+.vscode/*.log
+
+# Local AI agent skills & clean-room planning artifacts (kept locally, not published)
+.agents/
+replica/
+AGENTS.md

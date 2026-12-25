@@ -1,0 +1,30 @@
+@import "tailwindcss";
+@import "./tokens.css";
+@import "./tailwind.theme.css";
+
+@layer base {
+  html {
+    background-color: var(--mp-bg);
+    color: var(--mp-text);
+    font-family: var(--mp-font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100vh;
+    background-color: var(--mp-bg);
+    color: var(--mp-text);
+    font-family: var(--mp-font-sans);
+  }
+}
+
+/* Smooth transition on runtime theme switching without overriding reduced motion */
+@media (prefers-reduced-motion: no-preference) {
+  body {
+    transition:
+      background-color var(--mp-motion-base) var(--mp-motion-ease),
+      color var(--mp-motion-base) var(--mp-motion-ease);
+  }
+}

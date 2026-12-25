@@ -1,0 +1,44 @@
+{
+  "$schema": "https://schema.tauri.app/config/2",
+  "productName": "Muslim Pintar",
+  "version": "0.1.0",
+  "identifier": "org.muslimpintar.app",
+  "build": {
+    "beforeDevCommand": "npm run dev",
+    "devUrl": "http://localhost:5173",
+    "beforeBuildCommand": "npm run build",
+    "frontendDist": "../dist"
+  },
+  "app": {
+    "windows": [
+      {
+        "label": "main",
+        "title": "Muslim Pintar",
+        "width": 1280,
+        "height": 820,
+        "minWidth": 400,
+        "minHeight": 640,
+        "resizable": true,
+        "center": true
+      }
+    ],
+    "security": {
+      "csp": "default-src 'self'; connect-src 'self' https://api.alquran.cloud https://cdn.islamic.network https://everyayah.com https://nominatim.openstreetmap.org https://overpass-api.de https://overpass.kumi.systems; media-src 'self' https://cdn.islamic.network https://everyayah.com blob:; img-src 'self' data: blob:; style-src 'self' 'unsafe-inline'; font-src 'self' data:"
+    }
+  },
+  "bundle": {
+    "active": true,
+    "targets": "all",
+    "license": "GPL-3.0",
+    "category": "Lifestyle",
+    "shortDescription": "Privacy-first offline Islamic companion for prayer times, Qibla, Qur'an, and daily adhkar.",
+    "longDescription": "Muslim Pintar is an open-source, GPL-3.0 licensed, privacy-first Islamic utility built with zero ads, zero tracking, and zero paywalls.",
+    "icon": [
+      "icons/32x32.png",
+      "icons/128x128.png",
+      "icons/128x128@2x.png",
+      "icons/icon.icns",
+      "icons/icon.ico"
+    ]
+  }
+}

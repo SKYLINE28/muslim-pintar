@@ -1,0 +1,73 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  verify:
+    name: Typecheck, Test, Build & Clean-Room Checks
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Setup Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Typecheck
+        run: npm run typecheck
+
+      - name: Unit & integration tests
+        run: npm run test
+
+      - name: Production build
+        run: npm run build
+
+      - name: Verify SQLite schema & seeds
+        run: python scripts/db_migrate_and_seed.py --verify
+
+      - name: Check WCAG design token contrast (if local tooling present)
+        run: |
+          if [ -f .agents/skills/replica-design/contrast.py ] && [ -f src/styles/tokens.json ]; then
+            python .agents/skills/replica-design/contrast.py src/styles/tokens.json
+          else
+            echo "Skipping contrast check (.agents/skills/replica-design/contrast.py not present)."
+          fi
+
+      - name: Run clean-room brand sweep (if local tooling present)
+        run: |
+          if [ -f .agents/skills/replica-brand/sweep.py ] && [ -f replica/brand.json ]; then
+            python .agents/skills/replica-brand/sweep.py . --config replica/brand.json
+          else
+            echo "Skipping brand sweep (.agents/skills/replica-brand/sweep.py not present)."
+          fi
+
+      - name: Lint store listing metadata (if local tooling present)
+        run: |
+          if [ -f .agents/skills/replica-launch/listing.py ] && [ -f replica/launch/listing.json ]; then
+            python .agents/skills/replica-launch/listing.py replica/launch/listing.json
+          else
+            echo "Skipping store listing lint (.agents/skills/replica-launch/listing.py not present)."
+          fi

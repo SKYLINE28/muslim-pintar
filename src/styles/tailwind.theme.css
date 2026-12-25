@@ -1,0 +1,52 @@
+/*
+ * Muslim Pintar — Tailwind CSS v4 Theme Mapping
+ * Import tokens.css before this file.
+ * Uses `@theme inline` so utility classes resolve directly to `var(--mp-*)`,
+ * preserving dynamic runtime switching for `[data-theme="dark"]`, scoped
+ * `.mp-night` cards, and `[data-contrast="high"]`.
+ */
+
+@theme inline {
+  /* Colors (semantic roles) */
+  --color-bg: var(--mp-bg);
+  --color-surface: var(--mp-surface);
+  --color-surface-low: var(--mp-surface-low);
+  --color-surface-container: var(--mp-surface-container);
+  --color-border: var(--mp-border);
+  --color-border-input: var(--mp-border-input);
+  --color-text: var(--mp-text);
+  --color-text-muted: var(--mp-text-muted);
+
+  --color-accent: var(--mp-accent);
+  --color-accent-hover: var(--mp-accent-hover);
+  --color-accent-active: var(--mp-accent-active);
+  --color-on-accent: var(--mp-on-accent);
+
+  --color-gold: var(--mp-gold);
+  --color-on-gold: var(--mp-on-gold);
+  --color-gold-decor: var(--mp-gold-decor);
+
+  --color-danger: var(--mp-danger);
+  --color-on-danger: var(--mp-on-danger);
+  --color-success: var(--mp-success);
+  --color-on-success: var(--mp-on-success);
+  --color-warning: var(--mp-warning);
+  --color-on-warning: var(--mp-on-warning);
+
+  /* Fonts */
+  --font-sans: var(--mp-font-sans);
+  --font-mono: var(--mp-font-mono);
+  --font-arabic: var(--mp-font-arabic);
+
+  /* Border Radius */
+  --radius-sm: var(--mp-radius-sm);
+  --radius-md: var(--mp-radius-md);
+  --radius-lg: var(--mp-radius-lg);
+  --radius-xl: var(--mp-radius-xl);
+  --radius-pill: var(--mp-radius-pill);
+
+  /* Shadows */
+  --shadow-card: var(--mp-shadow-card);
+  --shadow-pop: var(--mp-shadow-pop);
+  --shadow-glow: var(--mp-shadow-glow);
+}
